@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { unstable_setRequestLocale } from "next-intl/server";
-import { LabApp } from "@/components/lab/lab-app";
-import { BOOT_SCRIPT, NOSCRIPT_CSS } from "@/components/lab/boot";
-import { CONTENT, type Lang } from "@/components/lab/content";
+import { RoomApp } from "@/components/room/room-app";
+import { BOOT_SCRIPT, NOSCRIPT_CSS } from "@/components/room/boot";
+import { CONTENT, type Lang } from "@/components/room/content";
 
 const asLang = (locale: string): Lang => (locale === "no" ? "no" : "en");
 
@@ -20,15 +20,15 @@ export async function generateMetadata({
       url: locale === "en" ? "/" : `/${locale}`,
       siteName: "Yasin Hessnawi",
       locale: locale === "no" ? "nb_NO" : "en_US",
-      title: L.ui.title,
+      title: L.meta.title,
       description: L.hero,
-      images: [{ url: "/og-gate.png", width: 1200, height: 630 }],
+      images: [{ url: "/og-room.png", width: 1200, height: 630 }],
     },
-    twitter: { card: "summary_large_image", title: L.ui.title, description: L.hero, images: ["/og-gate.png"] },
+    twitter: { card: "summary_large_image", title: L.meta.title, description: L.hero, images: ["/og-room.png"] },
   };
 }
 
-export const viewport: Viewport = { themeColor: "#0B1020" };
+export const viewport: Viewport = { themeColor: "#050506" };
 
 export default function Home({
   params: { locale },
@@ -63,7 +63,7 @@ export default function Home({
       <noscript>
         <style>{NOSCRIPT_CSS}</style>
       </noscript>
-      <LabApp locale={asLang(locale)} />
+      <RoomApp locale={asLang(locale)} />
     </>
   );
 }

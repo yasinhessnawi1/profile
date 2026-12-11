@@ -5,16 +5,15 @@ import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/signal/button";
 import { Icon } from "@/components/signal/icon";
 
-// From the blog into the 3D lab. Hidden where the lab can't run (no WebGL).
-export function OpenLabButton({ className }: { className?: string }) {
+// From the blog back into the room. Hidden where the room can't run (no WebGL2).
+export function OpenRoomButton({ className }: { className?: string }) {
   const t = useTranslations("nav");
   const locale = useLocale();
   const [webgl, setWebgl] = useState(false);
 
   useEffect(() => {
     try {
-      const c = document.createElement("canvas");
-      setWebgl(!!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl"))));
+      setWebgl(!!document.createElement("canvas").getContext("webgl2"));
     } catch {}
   }, []);
 
@@ -23,7 +22,7 @@ export function OpenLabButton({ className }: { className?: string }) {
     <Button
       variant="signal-outline"
       size="sm"
-      href={`${locale === "en" ? "" : `/${locale}`}/?3d`}
+      href={`${locale === "en" ? "" : `/${locale}`}/?room`}
       icon={<Icon name="sparkles" size={14} />}
       aria-label={t("openLab")}
       className={className}
