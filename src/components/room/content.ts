@@ -1,12 +1,17 @@
 /* ============================================================
    CONTENT — all copy lives here, in `en` and `no`.
-   Projects carry an id used by the 3D stations and the network.
+   The room (3D) and the page view both read from this file:
+   projects run on the monitor, credentials hang on the wall,
+   experience is pinned to the board.
    ============================================================ */
 
 export type Lang = "en" | "no";
 export type Note = { slug: string; title: string; date: string; level: "m" | "b"; href: string };
 type Link = { k: "website" | "repo" | "pypi"; href: string; text: string };
-type ProjectFacts = { cat: "safe" | "ventures" | "research"; years: string; y: number; featured: number; tags: string[]; links: Link[] };
+type ProjectFacts = { cat: "safe" | "ventures" | "research"; years: string; y: number; featured: number; accent: string; tags: string[]; links: Link[] };
+
+// the monitor's light: each project tints the room in its own colour
+export const ACCENTS = { coral: "#ff2d6b", cyan: "#2fd4ff", warm: "#ffae42", violet: "#8a74ff", green: "#19e08c" } as const;
 
 const GH = 'https://github.com/yasinhessnawi1/';
 const email = 'yasinhessnawi1@gmail.com';
@@ -15,17 +20,17 @@ const github = 'https://github.com/yasinhessnawi1';
 
 // shared, language-independent project facts
 export const P = {
-  physgate:    { cat: 'safe', years: '2026–now', y: 2026, featured: 3, tags: ['Python', 'pint', 'SymPy', 'Claude Code'], links: [] },
-  openpersona: { cat: 'safe', years: '2025–now', y: 2025.5, featured: 4, tags: ['Python', 'FastAPI', 'Next.js', 'pgvector', 'LiveKit', 'MCP'], links: [{ k: 'website', href: 'https://app.openpersonasai.com', text: 'app.openpersonasai.com' }, { k: 'repo', href: 'https://github.com/yasinhessnawi1/Open-Personas-ai', text: 'Open-Personas-ai' }, { k: 'pypi', href: 'https://pypi.org/project/persona-core/', text: 'persona-core' }] },
-  glive:       { cat: 'safe', years: '2025–now', y: 2025.4, featured: 7, tags: ['Go', 'Next.js', 'Docker'], links: [] },
-  declassifai: { cat: 'ventures', years: '2025–now', y: 2025.2, featured: 1, tags: ['AI/ML', 'React', 'Python', 'Azure'], links: [{ k: 'website', href: 'https://declassifai.com', text: 'declassifai.com' }] },
-  safemedia:   { cat: 'ventures', years: '2025–now', y: 2025.1, featured: 2, tags: ['Company', 'Secure processing'], links: [{ k: 'website', href: 'https://safemediai.com', text: 'safemediai.com' }] },
-  rlcc:        { cat: 'research', years: '2026', y: 2026.1, featured: 5, tags: ['PyTorch', 'RL', 'Gumbel MCTS', 'Self-play'], links: [{ k: 'repo', href: GH + 'reinforcement-learning-on-chinese-checkers', text: 'reinforcement-learning-on-chinese-checkers' }] },
-  tsetlin:     { cat: 'research', years: '2025–now', y: 2025.6, featured: 6, tags: ['Tsetlin machines', 'CUDA', 'Hex'], links: [{ k: 'repo', href: GH + 'tsetlin-hex', text: 'tsetlin-hex' }] },
-  personarag:  { cat: 'research', years: '2026', y: 2026.05, featured: 8, tags: ['Gemma-2-9B', 'RAG', 'Interpretability'], links: [{ k: 'repo', href: GH + 'Persona-RAG', text: 'Persona-RAG' }] },
-  mmimdb:      { cat: 'research', years: '', y: 2024, featured: 9, tags: ['PyTorch', 'Multimodal', 'MM-IMDb'], links: [] },
-  deepernn:    { cat: 'research', years: '', y: 2024, featured: 10, tags: ['PyTorch', 'Transformers', 'MoE'], links: [] },
-  uiarag:      { cat: 'research', years: '', y: 2024, featured: 11, tags: ['RAG', 'BM25', 'Reranking'], links: [] },
+  physgate:    { cat: 'safe', years: '2026–now', y: 2026, featured: 3, accent: ACCENTS.cyan, tags: ['Python', 'pint', 'SymPy', 'Claude Code'], links: [] },
+  openpersona: { cat: 'safe', years: '2025–now', y: 2025.5, featured: 4, accent: ACCENTS.violet, tags: ['Python', 'FastAPI', 'Next.js', 'pgvector', 'LiveKit', 'MCP'], links: [{ k: 'website', href: 'https://app.openpersonasai.com', text: 'app.openpersonasai.com' }, { k: 'repo', href: 'https://github.com/yasinhessnawi1/Open-Personas-ai', text: 'Open-Personas-ai' }, { k: 'pypi', href: 'https://pypi.org/project/persona-core/', text: 'persona-core' }] },
+  glive:       { cat: 'safe', years: '2025–now', y: 2025.4, featured: 7, accent: ACCENTS.green, tags: ['Go', 'Next.js', 'Docker'], links: [] },
+  declassifai: { cat: 'ventures', years: '2025–now', y: 2025.2, featured: 1, accent: ACCENTS.coral, tags: ['AI/ML', 'React', 'Python', 'Azure'], links: [{ k: 'website', href: 'https://declassifai.com', text: 'declassifai.com' }] },
+  safemedia:   { cat: 'ventures', years: '2025–now', y: 2025.1, featured: 2, accent: ACCENTS.warm, tags: ['Company', 'Secure processing'], links: [{ k: 'website', href: 'https://safemediai.com', text: 'safemediai.com' }] },
+  rlcc:        { cat: 'research', years: '2026', y: 2026.1, featured: 5, accent: ACCENTS.warm, tags: ['PyTorch', 'RL', 'Gumbel MCTS', 'Self-play'], links: [{ k: 'repo', href: GH + 'reinforcement-learning-on-chinese-checkers', text: 'reinforcement-learning-on-chinese-checkers' }] },
+  tsetlin:     { cat: 'research', years: '2025–now', y: 2025.6, featured: 6, accent: ACCENTS.cyan, tags: ['Tsetlin machines', 'CUDA', 'Hex'], links: [{ k: 'repo', href: GH + 'tsetlin-hex', text: 'tsetlin-hex' }] },
+  personarag:  { cat: 'research', years: '2026', y: 2026.05, featured: 8, accent: ACCENTS.violet, tags: ['Gemma-2-9B', 'RAG', 'Interpretability'], links: [{ k: 'repo', href: GH + 'Persona-RAG', text: 'Persona-RAG' }] },
+  mmimdb:      { cat: 'research', years: '', y: 2024, featured: 9, accent: ACCENTS.coral, tags: ['PyTorch', 'Multimodal', 'MM-IMDb'], links: [] },
+  deepernn:    { cat: 'research', years: '', y: 2024, featured: 10, accent: ACCENTS.green, tags: ['PyTorch', 'Transformers', 'MoE'], links: [] },
+  uiarag:      { cat: 'research', years: '', y: 2024, featured: 11, accent: ACCENTS.warm, tags: ['RAG', 'BM25', 'Reranking'], links: [] },
 };
 
 const courses: [string, string, string, string, 'm' | 'b'][] = [
@@ -62,7 +67,7 @@ const toolkit = (l: Lang): [string, string[]][] => [
 ];
 
 const en = {
-  meta: { title: "Yasin Hessnawi · AI engineer · The Gate", description: "Yasin Hessnawi, AI engineer and M.Sc. AI student in Norway. An explorable 3D lab of AI agents and the gates, sandboxes and checks that keep them honest." },
+  meta: { title: "Yasin Hessnawi · AI engineer", description: "Yasin Hessnawi, AI engineer and M.Sc. AI student in Norway. Step into his room: projects on the monitor, diplomas on the wall, experience on the board." },
   ui: {
     brand: 'Yasin Hessnawi · Norway', open: 'Open to opportunities from summer 2027',
     nav: { projects: 'Projects', me: 'Me', notes: 'Notes', contact: 'Contact' },
@@ -121,11 +126,44 @@ const en = {
     deepernn: { title: 'Deeper Neural Networks', meta: '', hook: 'Transformers, CNNs, mixture-of-experts and small agentic research systems.', body: '' },
     uiarag: { title: 'UiA RAG Chatbot', meta: '', hook: 'Hybrid BM25 plus dense retrieval with reranking.', body: '' },
   },
+  room: {
+    role: 'AI engineer',
+    hint: 'Drag to look around · scroll to zoom · click the screen, the frames or the board',
+    places: { desk: 'Desk', screen: 'Screen', wall: 'Diplomas', board: 'Experience' },
+    readPage: 'Read as page', pageShort: 'Page', enterRoom: 'Enter the room', cv: 'CV', back: 'Back to the desk', prev: 'Previous', next: 'Next',
+    tabs: { projects: 'Projects', about: 'About', notes: 'Notes', contact: 'Contact' },
+    project: 'Project', of: 'of', pause: 'Tap a project to stop the tour',
+    loading: 'Turning on the lights', noWebgl: 'This browser cannot draw the room, so here is the page.',
+    smallScreen: 'The room is best on a larger screen.',
+    experienceT: 'Experience', credentialsT: 'Diplomas and certificates', projectsT: 'Projects', educationT: 'Education',
+    inProgress: 'In progress', awardedTo: 'Awarded to', open: 'Open',
+    kinds: { degree: 'Degree', award: 'Award', grant: 'Grant', certificate: 'Certificate', progress: 'In progress' },
+  },
+  experience: [
+    { id: 'green', role: 'AI Developer Intern', org: 'Green Norway', place: 'Kristiansand', when: '08/2026 – now', start: '2026-08', pin: 'green',
+      points: ['Extending Lumi, the LLM agent in the GreenSight energy platform, so it fetches and processes user data through tools without the model ever seeing the values.', 'Building AI automation of the development workflow in GitHub Actions: code review, fixing blocking issues, resolving merge conflicts and auto-merge.', 'Migrating integrations to Azure Functions, covered by 500+ automated tests.'] },
+    { id: 'safemedia', role: 'Co-founder and CEO', org: 'Safe Media AI AS', place: 'Declassifai', when: '01/2025 – now', start: '2025-01', pin: 'coral',
+      points: ['Lead the product and engineering of Declassifai, which finds and redacts personal data in documents and images with 91%+ detection accuracy.', 'End-to-end encrypted processing with no data storage on Azure Norway East; piloted with Mattilsynet (the Norwegian Food Safety Authority).', 'Won the NTNU Eureka Prize 2025 and an Innovasjon Norge commercialisation grant 2026.'] },
+    { id: 'ta', role: 'Teaching Assistant', org: 'NTNU', place: 'Gjøvik', when: '07/2024 – 12/2024', start: '2024-07', pin: 'cyan',
+      points: ['Prepared and ran programming labs in the data engineering courses.', 'Helped students with lecture content and debugging, graded assignments with written feedback, and ran exam practice sessions.'] },
+    { id: 'sa', role: 'Student Assistant', org: 'NTNU', place: 'Gjøvik', when: '01/2024 – 06/2024', start: '2024-01', pin: 'cyan',
+      points: ['Supported students in programming and algorithms courses: class projects, debugging, code review and exam preparation.'] },
+    { id: 'barista', role: 'Barista', org: 'Frk. Lovise', place: 'Sandnessjøen', when: '07/2021 – 09/2023', start: '2021-07', pin: 'warm',
+      points: ['Designed the menus and ran opening routines, the till and stock.', 'Built Frk. Economy, a budgeting and accounting app for the café, as a university project (JavaFX, MySQL).'] },
+  ],
+  credentials: [
+    { id: 'bsc', kind: 'degree', title: 'Bachelor of Engineering', field: 'Data Engineering: Programming and Cybersecurity', issuer: 'NTNU · Norwegian University of Science and Technology', date: 'June 2025', note: 'Bachelor thesis graded A: Hide Me AI, the project that became Declassifai.', seal: 'warm' },
+    { id: 'eureka', kind: 'award', title: 'Eureka Prize', field: 'For the bachelor thesis Hide Me AI', issuer: 'NTNU', date: 'November 2025', note: 'Awarded for an AI solution that finds and edits sensitive information in documents, recognised for its approach to secure document handling and its practical use.', seal: 'coral' },
+    { id: 'msc', kind: 'progress', title: 'Master of Science in Technology', field: 'Artificial Intelligence (Sivilingeniør)', issuer: 'University of Agder', date: 'Expected June 2027', note: 'The frame is up. The diploma arrives in June 2027.', seal: 'violet' },
+    { id: 'grant', kind: 'grant', title: 'Commercialisation grant', field: 'Awarded to Safe Media AI for Declassifai', issuer: 'Innovasjon Norge', date: '2026', note: 'A commercialisation grant for Declassifai, the platform behind Safe Media AI.', seal: 'cyan' },
+    { id: 'laos', kind: 'certificate', title: 'LAOS', field: 'Training for learning assistants', issuer: 'NTNU', date: '2024', note: 'Trained to build safe, communicative and constructive learning environments, handle conflict, and gauge what a student already understands.', seal: 'green' },
+    { id: 'vgs', kind: 'certificate', title: 'Upper secondary diploma', field: '', issuer: 'Sandnessjøen videregående skole', date: 'June 2022', note: 'Where it started.', seal: 'warm' },
+  ],
   smaller: [['STrack', 'AI subscription tracker'], ['CyberSight DW', 'Threat-intelligence data warehouse with Kafka, PostgreSQL and Neo4j'], ['1.2.Watch', 'Android'], ['Youvies', '']],
 };
 
 const no: typeof en = {
-  meta: { title: 'Yasin Hessnawi · KI-ingeniør · Porten', description: 'Yasin Hessnawi, KI-ingeniør og masterstudent i kunstig intelligens i Norge. Et utforskbart 3D-laboratorium av KI-agenter og portene, sandkassene og kontrollene som holder dem ærlige.' },
+  meta: { title: 'Yasin Hessnawi · KI-ingeniør', description: 'Yasin Hessnawi, KI-ingeniør og masterstudent i kunstig intelligens i Norge. Gå inn i rommet hans: prosjektene på skjermen, vitnemålene på veggen, erfaringen på tavla.' },
   ui: {
     brand: 'Yasin Hessnawi · Norge', open: 'Åpen for muligheter fra sommeren 2027',
     nav: { projects: 'Prosjekter', me: 'Meg', notes: 'Notater', contact: 'Kontakt' },
@@ -184,6 +222,39 @@ const no: typeof en = {
     deepernn: { title: 'Dypere nevrale nettverk', meta: '', hook: 'Transformere, CNN-er, mixture-of-experts og små agentiske forskningssystemer.', body: '' },
     uiarag: { title: 'UiA RAG-chatbot', meta: '', hook: 'Hybrid BM25 pluss tett gjenfinning med reranking.', body: '' },
   },
+  room: {
+    role: 'KI-ingeniør',
+    hint: 'Dra for å se deg rundt · scroll for å zoome · klikk på skjermen, rammene eller tavla',
+    places: { desk: 'Pulten', screen: 'Skjermen', wall: 'Vitnemål', board: 'Erfaring' },
+    readPage: 'Les som side', pageShort: 'Side', enterRoom: 'Gå inn i rommet', cv: 'CV', back: 'Tilbake til pulten', prev: 'Forrige', next: 'Neste',
+    tabs: { projects: 'Prosjekter', about: 'Om meg', notes: 'Notater', contact: 'Kontakt' },
+    project: 'Prosjekt', of: 'av', pause: 'Trykk på et prosjekt for å stoppe omvisningen',
+    loading: 'Skrur på lyset', noWebgl: 'Denne nettleseren kan ikke tegne rommet, så her er siden.',
+    smallScreen: 'Rommet er best på en større skjerm.',
+    experienceT: 'Erfaring', credentialsT: 'Vitnemål og sertifikater', projectsT: 'Prosjekter', educationT: 'Utdanning',
+    inProgress: 'Pågår', awardedTo: 'Tildelt', open: 'Åpne',
+    kinds: { degree: 'Grad', award: 'Pris', grant: 'Tilskudd', certificate: 'Sertifikat', progress: 'Pågår' },
+  },
+  experience: [
+    { id: 'green', role: 'KI-utvikler (internship)', org: 'Green Norway', place: 'Kristiansand', when: '08/2026 – nå', start: '2026-08', pin: 'green',
+      points: ['Utvider Lumi, LLM-agenten i energiplattformen GreenSight, slik at den henter og behandler brukerdata via verktøy uten at modellen noen gang ser verdiene.', 'Bygger KI-automatisering av utviklingsflyten i GitHub Actions: kodegjennomgang, retting av blokkerende feil, løsing av merge-konflikter og auto-merge.', 'Migrerer integrasjoner til Azure Functions, dekket av over 500 automatiserte tester.'] },
+    { id: 'safemedia', role: 'Medgründer og daglig leder', org: 'Safe Media AI AS', place: 'Declassifai', when: '01/2025 – nå', start: '2025-01', pin: 'coral',
+      points: ['Leder produkt og utvikling av Declassifai, som finner og sladder personopplysninger i dokumenter og bilder med over 91 % treffsikkerhet.', 'Ende-til-ende-kryptert behandling uten datalagring på Azure Norway East; pilotert med Mattilsynet.', 'Vant NTNUs Eureka-pris 2025 og et kommersialiseringstilskudd fra Innovasjon Norge 2026.'] },
+    { id: 'ta', role: 'Læringsassistent', org: 'NTNU', place: 'Gjøvik', when: '07/2024 – 12/2024', start: '2024-07', pin: 'cyan',
+      points: ['Forberedte og drev programmeringslaber i emnene i dataingeniørfag.', 'Hjalp studenter med forelesningsstoff og feilsøking, rettet innleveringer med skriftlige tilbakemeldinger og holdt eksamensøvinger.'] },
+    { id: 'sa', role: 'Studentassistent', org: 'NTNU', place: 'Gjøvik', when: '01/2024 – 06/2024', start: '2024-01', pin: 'cyan',
+      points: ['Støttet studenter i emner i programmering og algoritmer: klasseprosjekter, feilsøking, kodegjennomgang og eksamensforberedelse.'] },
+    { id: 'barista', role: 'Barista', org: 'Frk. Lovise', place: 'Sandnessjøen', when: '07/2021 – 09/2023', start: '2021-07', pin: 'warm',
+      points: ['Lagde menyene og hadde ansvar for åpningsrutiner, kasse og varelager.', 'Bygde Frk. Economy, en app for budsjett og regnskap for kafeen, som universitetsprosjekt (JavaFX, MySQL).'] },
+  ],
+  credentials: [
+    { id: 'bsc', kind: 'degree', title: 'Bachelor i ingeniørfag', field: 'Data: programmering og cybersikkerhet', issuer: 'NTNU · Norges teknisk-naturvitenskapelige universitet', date: 'Juni 2025', note: 'Bacheloroppgave med karakter A: Hide Me AI, prosjektet som ble Declassifai.', seal: 'warm' },
+    { id: 'eureka', kind: 'award', title: 'Eureka-prisen', field: 'For bacheloroppgaven Hide Me AI', issuer: 'NTNU', date: 'November 2025', note: 'Tildelt for en KI-løsning som finner og redigerer sensitiv informasjon i dokumenter, for sin tilnærming til sikker dokumenthåndtering og sin praktiske nytte.', seal: 'coral' },
+    { id: 'msc', kind: 'progress', title: 'Sivilingeniør (M.Sc.)', field: 'Kunstig intelligens', issuer: 'Universitetet i Agder', date: 'Ferdig juni 2027', note: 'Rammen henger allerede. Vitnemålet kommer i juni 2027.', seal: 'violet' },
+    { id: 'grant', kind: 'grant', title: 'Kommersialiseringstilskudd', field: 'Tildelt Safe Media AI for Declassifai', issuer: 'Innovasjon Norge', date: '2026', note: 'Et kommersialiseringstilskudd til Declassifai, plattformen bak Safe Media AI.', seal: 'cyan' },
+    { id: 'laos', kind: 'certificate', title: 'LAOS', field: 'Opplæring for læringsassistenter', issuer: 'NTNU', date: '2024', note: 'Opplært i å skape trygge, kommunikative og konstruktive læringsmiljøer, håndtere konflikter og vurdere hva en student allerede forstår.', seal: 'green' },
+    { id: 'vgs', kind: 'certificate', title: 'Vitnemål fra videregående', field: '', issuer: 'Sandnessjøen videregående skole', date: 'Juni 2022', note: 'Der det startet.', seal: 'warm' },
+  ],
   smaller: [['STrack', 'KI-abonnementssporer'], ['CyberSight DW', 'Datavarehus for trusseletterretning med Kafka, PostgreSQL og Neo4j'], ['1.2.Watch', 'Android'], ['Youvies', '']],
 };
 

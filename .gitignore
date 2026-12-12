@@ -29,3 +29,4 @@ ds-bundle/
 .design-sync/node_modules
 .design-sync/pkg/types/
 .design-sync/pkg/signal.css
+scripts/cv/out/

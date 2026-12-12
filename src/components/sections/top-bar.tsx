@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/signal/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { OpenLabButton } from "@/components/lab/open-lab-button";
+import { OpenRoomButton } from "@/components/room/open-room-button";
 import { homeHref } from "@/lib/home-links";
 
 const SECTION_IDS = ["work", "projects", "toolkit", "blog", "contact"] as const;
@@ -78,7 +78,7 @@ export function TopBar() {
         ))}
       </nav>
       <div className="flex items-center gap-2.5">
-        <OpenLabButton />
+        <OpenRoomButton />
         <LanguageSwitcher />
         <ThemeToggle />
         <Button
